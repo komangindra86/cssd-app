@@ -54,6 +54,7 @@
                                 <th class="border border-slate-200 p-2">Pilih Item</th>
                                 <th class="border border-slate-200 p-2">Kode Unik</th>
                                 <th class="border border-slate-200 p-2">Nama Alat</th>
+                                <th class="border border-slate-200 p-2">Tgl Penerimaan / Proses</th>
                                 <th class="border border-slate-200 p-2">Reuse</th>
                                 <th class="border border-slate-200 p-2">Max Reuse</th>
                                 <th class="border border-slate-200 p-2">Approval</th>
@@ -209,6 +210,16 @@
                     },
                     { data: 'kode_unik', render: function(data) { return tampil(data); } },
                     { data: 'nama_bmhp', render: function(data) { return tampil(data); } },
+                    // Tanggal terakhir diterima CSSD dan tanggal terakhir diproses (sterilisasi).
+                    { data: null, orderable: false, render: function(data) {
+                        var html = tampil(data.tanggal_penerimaan || '-');
+
+                        if (data.tanggal_steril_terakhir) {
+                            html += '<div class="text-xs text-slate-500">Steril: ' + tampil(data.tanggal_steril_terakhir) + '</div>';
+                        }
+
+                        return html;
+                    } },
                     { data: 'reuse_ke', render: function(data) { return tampil(data + 'x'); } },
                     { data: 'max_reuse', render: function(data) { return tampil(data + 'x'); } },
                     { data: null, render: function(data) {
